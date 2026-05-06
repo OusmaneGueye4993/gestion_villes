@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des villes - Agence de transport</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="logo-section">
+            <div class="logo-icon">
+                <i class="fa-solid fa-bus"></i>
+            </div>
+            <div>
+                <h1>Agence de Transport</h1>
+                <p>Gestion des villes desservies</p>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="#" class="active"><i class="fa-solid fa-house"></i> Accueil</a>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <section class="top-dashboard">
+            <section class="hero">
+                <div class="hero-text">
+                    <h2>Module de gestion des villes</h2>
+                </div>
+            </section>
+
+            <section class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-city"></i>
+                    </div>
+                    <div>
+                        <h3 id="villeCount">0</h3>
+                        <p>Total des villes</p>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <section class="actions-bar">
+            <button type="button" id="showFormBtn" class="btn btn-primary">
+                <i class="fa-solid fa-plus"></i> Ajouter une ville
+            </button>
+        </section>
+
+        <section class="card table-card">
+            <div class="card-header">
+                <h3><i class="fa-solid fa-table"></i> Liste des villes</h3>
+                <p>Tableau des villes desservies par l'agence</p>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="cities-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nom</th>
+                            <th>Code</th>
+                            <th>Région</th>
+                            <th>Pays</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="villeTableBody">
+                        <tr>
+                            <td colspan="7" class="empty-row">
+                                Chargement des données...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="formModal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <div class="modal-icon">
+                        <i class="fa-solid fa-plus" id="modalTitleIcon"></i>
+                    </div>
+                    <div>
+                        <h3 id="formTitle">Ajouter une ville</h3>
+                        <p id="formSubtitle">Remplissez le formulaire pour enregistrer une nouvelle ville.</p>
+                    </div>
+                </div>
+
+                <button type="button" id="closeFormBtn" class="close-modal-btn" aria-label="Fermer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="villeForm">
+                <input type="hidden" id="villeId">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nom_ville">Nom de la ville</label>
+                        <input type="text" id="nom_ville" placeholder="Ex : Nouakchott">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="code_ville">Code de la ville</label>
+                        <input type="text" id="code_ville" placeholder="Ex : NKC">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="region">Région</label>
+                        <input type="text" id="region" placeholder="Ex : Nouakchott">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pays">Pays</label>
+                        <input type="text" id="pays" value="Mauritanie">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="statut">Statut</label>
+                    <select id="statut">
+                        <option value="">-- Sélectionner --</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="resetBtn" class="btn btn-secondary">
+                        <i class="fa-solid fa-rotate-left"></i> Annuler
+                    </button>
+
+                    <button type="submit" id="submitBtn" class="btn btn-primary">
+                        <i class="fa-solid fa-floppy-disk"></i> Enregistrer
+                    </button>
+                </div>
+
+                <p id="message" class="form-message"></p>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 - Agence de Transport</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}?v=4"></script>
+</body>
+</html>
